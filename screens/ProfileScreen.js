@@ -1,5 +1,4 @@
-
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, RADII, FONTS } from '../theme';
@@ -8,29 +7,53 @@ export default function ProfileScreen() {
   const [theme, setTheme] = useState('light');
   const currentTheme = COLORS[theme];
 
+  const toggleTheme = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  };
+
   return (
     <View style={[styles.container, { backgroundColor: currentTheme.bg }]}>
-      {/* Kart Başlangıcı */}
+      
+      {/* Tema Değiştirme Butonu (Sağ Üst) */}
+      <Pressable onPress={toggleTheme} style={styles.themeToggle}>
+        <Ionicons 
+          name={theme === 'light' ? 'moon' : 'sunny'} 
+          size={28} 
+          color={currentTheme.text} 
+        />
+      </Pressable>
+
+      {/* Profil Kartı */}
       <View style={[
-        styles.card,
+        styles.card, 
         { backgroundColor: currentTheme.card }
       ]}>
-        {/* Profil İkonu */}
         <Ionicons 
           name="person-circle-outline" 
           size={80} 
           color={currentTheme.text} 
         />
         
-        {/* İsim */}
         <Text style={[styles.name, { color: currentTheme.text }]}>
           John Doe
         </Text>
         
-        {/* Unvan */}
         <Text style={[styles.role, { color: currentTheme.text }]}>
           Mobile Developer
         </Text>
+
+        {/* Like Butonu */}
+        <Pressable
+          style={({ pressed }) => [
+            styles.likeButton,
+            { backgroundColor: pressed ? '#e63946' : '#ff6b6b' }
+          ]}
+          onPress={() => console.log('Profile Liked!')}
+        >
+          <Ionicons name="heart" size={24} color="#fff" />
+          <Text style={styles.likeText}>Like</Text>
+        </Pressable>
+
       </View>
     </View>
   );
@@ -42,13 +65,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  themeToggle: {
+    position: 'absolute',
+    top: 50,
+    right: 20,
+    padding: SPACING.sm,
+    zIndex: 10, 
+  },
   card: {
     width: '85%',
     borderRadius: RADII.md,
     alignItems: 'center',
     padding: SPACING.lg,
-    
-    
+   
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 8,
@@ -66,5 +95,19 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginTop: SPACING.sm,
     opacity: 0.7,
+  },
+  likeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.lg,
+    borderRadius: 50,
+    marginTop: SPACING.md,
+  },
+  likeText: {
+    color: '#fff',
+    fontFamily: FONTS.bold,
+    fontSize: 16,
+    marginLeft: SPACING.sm,
   },
 });
